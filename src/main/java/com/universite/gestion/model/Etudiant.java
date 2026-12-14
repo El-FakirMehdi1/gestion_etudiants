@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity 
 @Table(name = "etudiants")
@@ -15,7 +16,7 @@ public class Etudiant {
     @GeneratedValue (strategy=GenerationType.IDENTITY)
     private Long id;
 
-    
+    @NotBlank(message = "Le nom est obligatoire")
     @Column(nullable=false , length=100)
     private String nom;
     @Column (nullable=false,unique=true,length=150)
