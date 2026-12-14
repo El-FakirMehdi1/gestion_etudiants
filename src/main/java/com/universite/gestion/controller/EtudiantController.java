@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.universite.gestion.model.Etudiant;
 import com.universite.gestion.service.EtudiantService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/etudiants")
 public class EtudiantController {
@@ -36,12 +38,9 @@ public class EtudiantController {
     }
 
     @PostMapping
-    public ResponseEntity<Etudiant> ajouter(@RequestBody Etudiant e) {
-
-        Etudiant etudiant = service.addEtudiant(e);
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(etudiant);
-
+    public ResponseEntity<Etudiant> ajouter(@Valid @RequestBody Etudiant e) {
+    Etudiant etudiant = service.addEtudiant(e);
+    return ResponseEntity.status(HttpStatus.CREATED).body(etudiant);
     }
 
     @GetMapping("/{id}")
