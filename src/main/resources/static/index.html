@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des étudiants</title>
+</head>
+<body>
+
+    <h1>Gestion des étudiants</h1>
+
+    <h2>Ajouter un étudiant</h2>
+
+    <form id="formulaire">
+        <label>Nom :</label>
+        <input type="text" id="nom">
+
+        <br><br>
+
+        <label>Email :</label>
+        <input type="email" id="email" required>
+
+        <br><br>
+
+        <button type="submit" id="ajouter">Ajouter</button>
+    </form>
+
+    <p id="message"></p>
+
+    <h2>Liste des étudiants</h2>
+
+    <ul id="liste"></ul>
+
+    <script>
+        const formulaire = document.getElementById("formulaire");
+        const message = document.getElementById("message");
+        const liste = document.getElementById("liste");
+
+        function chargerEtudiants() {
+            fetch("/api/etudiants")
+                .then(response => response.json())
+                .then(etudiants => {
+                    liste.innerHTML = "";
+
+                    etudiants.forEach(etudiant => {
+                        const li = document.createElement("li");
+                        li.className = "etudiant";
+                        li.textContent = etudiant.nom + " - " + etudiant.email;
+                        liste.appendChild(li);
+                    });
+                });
+        }
+
+        formulaire.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const nom = document.getElementById("nom").value;
+            const email = document.getElementById("email").value;
+
+            fetch("/api/etudiants", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ nom: nom, email: email })
+            })
+            .then(async response => {
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message);
+                }
+
+                message.textContent = "Étudiant ajouté avec succès !";
+                formulaire.reset();
+                chargerEtudiants();
+            })
+            .catch(error => {
+                message.textContent = error.message;
+            });
+        });
+
+        chargerEtudiants();
+    </script>
+
+</body>
+</html>
