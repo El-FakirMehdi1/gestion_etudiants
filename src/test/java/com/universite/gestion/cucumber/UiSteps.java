@@ -25,6 +25,7 @@ public class UiSteps {
     private int port;
 
     private WebDriver driver;
+    private String nomAjoute;
 
     @Before("@ui or @smoke")
     public void ouvrirLeNavigateur() {
@@ -95,6 +96,23 @@ public class UiSteps {
                 )
         );
     }
+    @Quand("j'ajoute depuis l'interface un étudiant avec un email unique")
+public void jAjouteUnEtudiantUnique() {
+
+    String suffixe = String.valueOf(System.currentTimeMillis());
+
+    nomAjoute = "Smoke " + suffixe;
+
+    saisir("nom", nomAjoute);
+    saisir("email", "smoke" + suffixe + "@univ.ma");
+
+    driver.findElement(By.id("ajouter")).click();
+}
+@Alors("l'étudiant ajouté apparaît dans la liste affichée")
+public void lEtudiantAjouteApparait() {
+
+    lEtudiantApparait(nomAjoute);
+}
 
     private void saisir(String identifiant, String valeur) {
 
