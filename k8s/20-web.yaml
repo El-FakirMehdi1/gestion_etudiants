@@ -61,12 +61,12 @@ spec:
             failureThreshold: 30
           readinessProbe:
             httpGet:
-              path: /actuator/inexistant
+              path: /actuator/health/readiness
               port: 8080
             periodSeconds: 5
           livenessProbe:
             httpGet:
-              path: /actuator/health/readiness
+              path: /actuator/health/liveness
               port: 8080
             periodSeconds: 10
           resources:
